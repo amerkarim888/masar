@@ -20,7 +20,7 @@ const fmtShort = s => { const d = parseD(s); return d.getDate() + ' ' + MON[d.ge
 
 /* ---------------- الحالة ---------------- */
 function blank() {
-  return { version: 1, onboarded: false, profile: { name: '' }, plans: [], items: [], tasks: [], goals: [], planner: {}, activity: {} };
+  return { version: 1, onboarded: false, profile: { name: '' }, plans: [], items: [], tasks: [], goals: [], planner: {}, activity: {}, settings: { reminder: { enabled: false, time: '08:00', lastFired: '' }, sync: { code: '', token: '', keyPhrase: '', lastPush: 0, lastPull: 0, auto: true } } };
 }
 let S = load();
 
@@ -33,7 +33,10 @@ function load() {
   } catch (e) { return blank(); }
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('مش قادر أحفظ البيانات'); }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    if (window.onStateSaved) window.onStateSaved();
+  } catch (e) { toast('مش قادر أحفظ البيانات'); }
 }
 
 /* ---------------- مساعدات الكامبات ---------------- */
@@ -176,7 +179,7 @@ function viewToday() {
 
   if (!S.plans.length && !S.items.length) {
     h += '<div class="section"><div class="card"><div class="empty"><div class="em" style="color:#B4B9CB">' + window.iconSVG('compass', 34) + '</div>' +
-      '<h3>لسه مفيش خطة</h3><p>اعمل خطة، وحط فيها كامب أو تحدي، ومسار هيجيبلك مهام كل يوم لوحده.</p></div>' +
+      '<h3>لسه مفيش خطة</h3><p>اعمل خطة، وحط فيها كامب أو تحدي، ورحلتي هيجيبلك مهام كل يوم لوحده.</p></div>' +
       '<button class="btn btn-primary btn-block" data-act="starter-plan">ابدأ بخطة الثلاثين يوم</button>' +
       '<div style="height:8px"></div>' +
       '<button class="btn btn-block" data-act="open-catalog">شوف الكامبات والتحديات</button></div></div>';
@@ -247,7 +250,7 @@ function viewToday() {
     h += '</section>';
   }
 
-  h += '<div class="about"><div class="about-name">مسار — من صنع عامر كريم أحمد</div>' +
+  h += '<div class="about"><div class="about-name">رحلتي — من صنع عامر كريم أحمد</div>' +
     '<div class="tiny">بياناتك محفوظة على جهازك بس</div></div>';
   return h;
 }

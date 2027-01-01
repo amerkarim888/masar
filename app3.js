@@ -74,20 +74,38 @@ function sheetStep(gid) {
 }
 
 function sheetSettings() {
-  const u = JSON.stringify(S, null, 2).length;
+  const rem = reminderCfg();
+  const sync = syncCfg();
+  const perm = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported';
   openSheet('<h3>الإعدادات</h3>' +
     '<form data-form="settings"><div class="field"><label>اسمك</label>' +
     '<input class="input" name="name" value="' + esc(S.profile.name || '') + '" placeholder="اسمك"></div>' +
-    '<button class="btn btn-primary btn-block" type="submit">حفظ</button></form>' +
+    '<button class="btn btn-primary btn-block" type="submit">حفظ الاسم</button></form>' +
+
     '<div class="divider"></div>' +
-    '<div class="tiny">البيانات محفوظة على جهازك (' + Math.round(u / 1024) + ' كيلوبايت). مفيش حساب ولا سيرفر.</div>' +
+    '<h3 style="font-size:15px">التذكير اليومي</h3>' +
+    '<p class="sheet-sub" style="margin-bottom:8px">إشعار واحد كل يوم بمهامك اللي لسه ما خلصتش.</p>' +
+    '<div class="setting-row"><div><div class="s-label">تفعيل التذكير</div>' +
+    '<div class="s-sub">' + (perm === 'granted' ? 'الإشعارات مسموحة' : perm === 'denied' ? 'الإشعارات مرفوضة من إعدادات المتصفح' : 'لسه ما طلبتش الإذن') + '</div></div>' +
+    '<button class="switch" data-act="rem-toggle" aria-pressed="' + (rem.enabled ? 'true' : 'false') + '" aria-label="تفعيل التذكير"><i></i></button></div>' +
+    '<div class="setting-row"><div><div class="s-label">ميعاد التذكير</div><div class="s-sub">بيوصل لما تفتح التطبيق أو وهو شغال في الخلفية</div></div>' +
+    '<input class="input" style="width:120px;padding:8px 10px" type="time" value="' + esc(rem.time) + '" data-act-change="rem-time"></div>' +
+    '<button class="btn btn-block btn-sm" style="margin-top:10px" data-act="rem-test">جرّب إشعار</button>' +
+
+    '<div class="divider"></div>' +
+    '<h3 style="font-size:15px">المزامنة</h3>' +
+    '<p class="sheet-sub" style="margin-bottom:8px">' + (sync.code ? 'شغالة — بياناتك بتتشفر وبتترفع على حسابك في GitHub.' : 'مش متظبطة — ظبطها عشان بياناتك تفضل معاك على أي جهاز.') + '</p>' +
+    '<button class="btn btn-block btn-sm" data-act="open-sync">' + (sync.code ? 'إعدادات المزامنة' : 'ظبط المزامنة') + '</button>' +
+
+    '<div class="divider"></div>' +
+    '<div class="tiny">البيانات محفوظة على جهازك (' + Math.round(JSON.stringify(S).length / 1024) + ' كيلوبايت).</div>' +
     '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">' +
-    '<button class="btn btn-sm" data-act="export-data">تنزيل نسخة من بياناتي</button>' +
+    '<button class="btn btn-sm" data-act="export-data">تنزيل نسخة</button>' +
     '<button class="btn btn-sm btn-danger" data-act="reset-data">مسح كل البيانات</button></div>' +
     '<div class="divider"></div>' +
-    '<div class="about"><div class="about-name">مسار — رفيقك في التخطيط والإنجاز</div>' +
+    '<div class="about"><div class="about-name">رحلتي — مساحتك للإنجاز</div>' +
     '<div class="tiny">من صنع عامر كريم أحمد</div>' +
-    '<div class="tiny" style="margin-top:6px">نسخة ١.٠</div></div>');
+    '<div class="tiny" style="margin-top:6px">نسخة ١.١</div></div>');
 }
 
 /* ---------------- الأفعال ---------------- */
@@ -246,11 +264,11 @@ document.addEventListener('submit', e => {
 /* ---------------- الترحيب ---------------- */
 function welcome() {
   openSheet('<h3>أهلاً بيك في مسار</h3>' +
-    '<p class="sheet-sub">مسار بيحوّل أهدافك لخطوات يومية: خطة، كامبات وتحديات، مهام، ومخطط.</p>' +
+    '<p class="sheet-sub">رحلتي بيحوّل أهدافك لخطوات يومية: خطة، كامبات وتحديات، مهام، ومخطط.</p>' +
     '<form data-form="welcome">' +
     '<div class="field"><label>اسمك إيه؟</label><input class="input" name="name" placeholder="اكتب اسمك" value="' + esc(S.profile.name || '') + '"></div>' +
     '<button class="btn btn-primary btn-block" type="submit">ابدأ بخطة جاهزة</button></form>' +
-    '<p class="tiny" style="margin-top:12px">كل حاجة بتتحفظ على جهازك، وتقدر تفتح مسار من الشاشة الرئيسية زي أي تطبيق.</p>');
+    '<p class="tiny" style="margin-top:12px">كل حاجة بتتحفظ على جهازك، وتقدر تفتح رحلتي من الشاشة الرئيسية زي أي تطبيق.</p>');
 }
 
 /* ---------------- التشغيل ---------------- */
