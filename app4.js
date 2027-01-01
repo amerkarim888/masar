@@ -189,16 +189,16 @@ function newSyncCode() {
 async function syncCreate() {
   const cfg = syncCfg();
   if (!cfg.token) { toast('محتاج توكن GitHub الأول'); return; }
-  const code = cfg.code || newSyncCode();
-  const blob = await encryptState(code);
+  const phrase = (cfg.keyPhrase || '').trim() || newSyncCode();
+  const blob = await encryptState(phrase);
   const gist = await gh('/gists', { method: 'POST', body: JSON.stringify({
     description: 'رحلتي — نسخة مزامنة مشفّرة (متلمسهاش بإيدك)',
     public: false,
     files: { 'rehlti-sync.json': { content: JSON.stringify({ v: 1, blob: blob }) } }
   }) });
-  cfg.code = gist.id; cfg.keyPhrase = code; cfg.lastPush = Date.now();
+  cfg.code = gist.id; cfg.keyPhrase = phrase; cfg.lastPush = Date.now();
   save(); toast('المزامنة اتعملت');
-  return { gistId: gist.id, phrase: code };
+  return { gistId: gist.id, phrase: phrase };
 }
 
 async function syncPush() {
@@ -250,6 +250,7 @@ function syncSheet() {
     '<p class="sheet-sub">بياناتك بتتشفر على جهازك قبل ما تترفع، والسيرفر بيشوف تشفير بس. بتخليك تفتح نفس الخطط والمهام من الموبايل واللابتوب.</p>' +
     (on
       ? '<div class="card" style="box-shadow:none;background:#F3EAFE;margin-bottom:12px"><div class="tiny">المزامنة شغالة · كود: <b>' + esc(cfg.code.slice(0, 10)) + '…</b></div>' +
+        '<div class="tiny" style="margin-top:4px">كلمة السر: <b style="direction:ltr;display:inline-block">' + esc(cfg.keyPhrase || '—') + '</b></div>' +
         '<div class="tiny" style="margin-top:4px">آخر رفع: ' + (cfg.lastPush ? new Date(cfg.lastPush).toLocaleString('ar-EG') : 'لسه') + '</div></div>'
       : '') +
     '<div class="field"><label>توكن GitHub (صلاحية gist بس)</label>' +
