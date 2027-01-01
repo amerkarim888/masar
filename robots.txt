@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amerkarim888.github.io/masar/sitemap.xml
