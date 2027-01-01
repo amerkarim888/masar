@@ -1,5 +1,5 @@
 'use strict';
-/* مسار — الشاشات: الخطط، الكتالوج، المهام، المخطط، الأهداف */
+/* رحلتي — الشاشات: الخطط، الكتالوج، المهام، المخطط، الأهداف */
 
 /* ================= الخطط ================= */
 function viewPlans() {
@@ -8,7 +8,7 @@ function viewPlans() {
 
   if (!S.plans.length) {
     h += '<div class="card"><div class="empty"><div class="em" style="color:#B4B9CB">' + window.iconSVG('route', 34) + '</div><h3>ابدأ أول خطة</h3>' +
-      '<p>الخطة هي الوعاء اللي بتحدد فيه مدة، وبتحط جواها كامبات وتحديات، ومسار يوزّع مهامهم على الأيام.</p></div>' +
+      '<p>الخطة هي الوعاء اللي بتحدد فيه مدة، وبتحط جواها كامبات وتحديات، والتطبيق يوزّع مهامهم على الأيام.</p></div>' +
       '<button class="btn btn-primary btn-block" data-act="starter-plan">خطة الثلاثين يوم جاهزة</button>' +
       '<div style="height:8px"></div><button class="btn btn-block" data-act="new-plan">أعمل خطة بنفسي</button></div>';
   } else {
@@ -152,7 +152,7 @@ function viewTasks() {
     '</div><div class="card">';
 
   if (!list.length) {
-    h += '<div class="empty"><div class="em" style="color:#B4B9CB">' + window.iconSVG('target', 34) + '</div><h3>مفيش مهام هنا</h3><p>ضيف مهمة، وحدد لها يوم، وخليها في مسارك.</p></div>';
+    h += '<div class="empty"><div class="em" style="color:#B4B9CB">' + window.iconSVG('target', 34) + '</div><h3>مفيش مهام هنا</h3><p>ضيف مهمة، وحدد لها يوم، وخليها في خطتك.</p></div>';
   } else {
     list.forEach(t => {
       h += '<div class="item" data-done="' + (t.done ? 1 : 0) + '">' + checkBtn('toggle-task', t.id, t.done) +
@@ -223,7 +223,7 @@ function viewGoals() {
     '<button class="link" data-act="new-goal">+ هدف</button></div>';
   if (!S.goals.length) {
     h += '<div class="card"><div class="empty"><div class="em" style="color:#B4B9CB">' + window.iconSVG('target', 34) + '</div><h3>مفيش أهداف بعد</h3>' +
-      '<p>اكتب هدف كبير، وقسّمه خطوات صغيرة، ومسار هيحسبلك نسبة الإنجاز.</p></div>' +
+      '<p>اكتب هدف كبير، وقسّمه خطوات صغيرة، ورحلتي هتحسبلك نسبة الإنجاز.</p></div>' +
       '<button class="btn btn-primary btn-block" data-act="new-goal">أضف أول هدف</button></div>';
   }
   S.goals.forEach(g => {

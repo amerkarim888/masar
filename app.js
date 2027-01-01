@@ -1,5 +1,5 @@
 'use strict';
-/* مسار — النواة: الحالة، التنقل، شاشة اليوم */
+/* رحلتي — النواة: الحالة، التنقل، شاشة اليوم */
 
 const KEY = 'masar.v1';
 const $ = (s, r = document) => r.querySelector(s);

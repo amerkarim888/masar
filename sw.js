@@ -1,5 +1,5 @@
 /* مسار — service worker */
-const CACHE = 'rehlti-v1.1.2';
+const CACHE = 'rehlti-v1.1.3';
 const ASSETS = [
   './',
   './index.html',

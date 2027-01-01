@@ -1,5 +1,5 @@
 'use strict';
-/* مسار — الأفعال، النماذج، الإعدادات، التشغيل */
+/* رحلتي — الأفعال، النماذج، الإعدادات، التشغيل */
 
 /* ---------------- أدوات ---------------- */
 function createItem(templateId, planId, start) {
@@ -263,7 +263,7 @@ document.addEventListener('submit', e => {
 
 /* ---------------- الترحيب ---------------- */
 function welcome() {
-  openSheet('<h3>أهلاً بيك في مسار</h3>' +
+  openSheet('<h3>أهلاً بيك في رحلتي</h3>' +
     '<p class="sheet-sub">رحلتي بيحوّل أهدافك لخطوات يومية: خطة، كامبات وتحديات، مهام، ومخطط.</p>' +
     '<form data-form="welcome">' +
     '<div class="field"><label>اسمك إيه؟</label><input class="input" name="name" placeholder="اكتب اسمك" value="' + esc(S.profile.name || '') + '"></div>' +
