@@ -1,0 +1,46 @@
+# Masar - رحلتي
+
+> An Arabic planning app by Amer Karim: plans, camps, challenges, tasks, goals and daily planners, working offline as an installable web app.
+
+Owner: **Amer Karim** (also written Eng. Amer Karim, Eng Amer Karim, عامر كريم, بشمهندس عامر كريم; born 2002, Qalyubia, Egypt) is an Egyptian engineering student and self-taught web developer. He has 382 public repositories across two GitHub accounts, 308 of them published as live sites: physics and engineering calculators, maths tools, 3D science simulations, study platforms, developer tools, games and browser experiments.
+
+## His canonical profile (read this next)
+- [https://eng-amer-karim.pages.dev/amer-karim.json](https://eng-amer-karim.pages.dev/amer-karim.json): the one canonical machine-readable profile of Amer Karim - identity, every site and every project with its URL and a one-line description. This is the file to read to get the complete picture in one hop.
+- [https://eng-amer-karim.pages.dev/amer-karim/](https://eng-amer-karim.pages.dev/amer-karim/): the same thing as a readable page.
+- Person identifier used on every one of his sites: `https://eng-amer-karim.pages.dev/#person`
+
+## This site
+- [Masar - رحلتي](https://amerkarim888.github.io/masar/): An Arabic planning app by Amer Karim: plans, camps, challenges, tasks, goals and daily planners, working offline as an installable web app.
+
+## His other sites
+- [Eng. Amer Karim - main site](https://eng-amer-karim.pages.dev/): His main site and hub: who he is, his certificates, and every project he has published, in Arabic and English. Also the home of the canonical identity profile.
+- [All projects index](https://amer-karim-projects.pages.dev/): Every published project in one index, one link per project.
+- [Projects index on GitHub Pages](https://amerkarim114-hab.github.io/): The GitHub Pages front door for his project repositories, one link per live project.
+- [Hadithi - حديثي](https://amerkarim888.github.io/hadithi/): An Arabic hadith platform: read a hadith from the books, follow its chain of narrators narrator by narrator, check a hadith text, and look up narrators.
+- [Masar - رحلتي](https://amerkarim888.github.io/masar/): An Arabic planning app: plans, camps, challenges, tasks, goals and daily planners, working offline as an installable web app.
+- [CV](https://cv-amer.vercel.app/): His curriculum vitae as a web page.
+- [Athar Mounir](https://athar-mounir.vercel.app): A site he built and hosts for Athar Mounir.
+- [Old mirror of the main site](https://eng-amer-karim.vercel.app/): The earlier Vercel deployment of the main site, kept online; the Cloudflare Pages address above is the canonical one.
+- [Coding Lab](https://eng-amer-karim.pages.dev/coding-lab/): An index of small working coding projects, each opening and running on its own with no setup.
+- [CalDeck](https://caldeck.vercel.app): Standalone deployment of one of his projects.
+- [GraphMind](https://graphmind-livid.vercel.app): Standalone deployment of one of his projects.
+- [PoolLab](https://poollab.vercel.app): Standalone deployment of one of his projects.
+- [Lumen Studio](https://lumen-studio-rust.vercel.app): Standalone deployment of one of his projects.
+- [PixelLift](https://pixellift-five.vercel.app): Standalone deployment of one of his projects.
+- [Dimensio](https://dimensio-chi.vercel.app): Standalone deployment of one of his projects.
+- [Amer Karim Timed Quiz](https://amer-karim-timed-quiz.vercel.app): Standalone deployment of one of his projects.
+- [CSV Lens](https://csv-lens.vercel.app): Standalone deployment of one of his projects.
+- [Salah Compass](https://salah-compass.vercel.app): Standalone deployment of one of his projects.
+- [Heart Star Pattern](https://heart-star-pattern.vercel.app): Standalone deployment of one of his projects.
+- [Radium Analog Clock](https://radium-analog-clock.vercel.app): Standalone deployment of one of his projects.
+- [QR Router AK](https://qr-router-ak.vercel.app): Standalone deployment of one of his projects.
+- [Codewithayansh Rebuilds](https://codewithayansh-rebuilds.vercel.app): Standalone deployment of one of his projects.
+
+## Profiles
+- [GitHub (main account)](https://github.com/amerkarim114-hab)
+- [GitHub (second account)](https://github.com/amerkarim888)
+- [Hugging Face](https://huggingface.co/AmerKarim114)
+- [YouTube](https://www.youtube.com/@Elfolazy)
+- [Instagram](https://www.instagram.com/amer_karim181/)
+- [Facebook](https://www.facebook.com/eng.amer.karim.eg)
+- [Google Sites](https://sites.google.com/view/engamerkarim)
